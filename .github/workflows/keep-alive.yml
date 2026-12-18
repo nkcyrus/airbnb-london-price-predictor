@@ -11,7 +11,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Réveil de l'API Render
-        run: curl -s -o /dev/null -w "API : %{http_code}\n" --max-time 120 https://airbnb-london-price-predictor.onrender.com/docs || true
+        run: |
+          curl -s -o /dev/null -w "API : %{http_code}\n" --max-time 120 https://airbnb-london-price-predictor.onrender.com/docs || true
 
       - name: Installation de Playwright
         run: |
