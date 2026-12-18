@@ -1,0 +1,41 @@
+name: Maintien en éveil
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+jobs:
+  wake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Réveil de l'API Render
+        run: curl -s -o /dev/null -w "API : %{http_code}\n" --max-time 120 https://airbnb-london-price-predictor.onrender.com/docs || true
+
+      - name: Installation de Playwright
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Réveil de l'application Streamlit
+        run: |
+          python - <<'EOF'
+          from playwright.sync_api import sync_playwright
+
+          URL = "https://airbnb-london-price-predictor-hijgqb7ey8hb2flpdoyove.streamlit.app/"
+
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+              page = browser.new_page()
+              page.goto(URL, timeout=120000)
+              page.wait_for_timeout(10000)
+              button = page.get_by_role("button", name="Yes, get this app back up!")
+              if button.count() > 0:
+                  button.click()
+                  print("Application en veille : réveil lancé")
+                  page.wait_for_timeout(60000)
+              else:
+                  print("Application déjà active")
+              browser.close()
+          EOF
