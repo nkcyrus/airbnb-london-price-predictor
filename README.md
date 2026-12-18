@@ -3,6 +3,8 @@
 Modèle de Machine Learning qui prédit le prix d'un logement Airbnb à Londres
 à partir de ses caractéristiques. Déployé via une API REST et une interface web interactive.
 
+![Interface Streamlit : saisie des caractéristiques et prix estimé](docs/streamlit_app.jpg)
+
 ## Résultats
 
 | Modèle | MAE | R² |
